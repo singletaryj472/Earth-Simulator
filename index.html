@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Photorealistic Earth — 3D Simulation</title>
+  <meta name="description" content="An interactive, photorealistic 3D simulation of a spinning Earth with an orbiting Moon, a time-of-day sun slider, glowing city lights, and selectable cities. Built with Three.js and WebGL." />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@2.47.0/tabler-icons.min.css" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <h1 class="sr-only">Photorealistic 3D Earth simulation with an orbiting Moon, a time-of-day sun slider, glowing night-side city lights, an atmospheric glow, a starfield, and selectable labelled cities.</h1>
+
+  <div id="earth-stage">
+    <canvas id="earth-canvas"></canvas>
+    <div id="earth-labels"></div>
+
+    <header id="earth-title">
+      <div class="title-main">Planet Earth</div>
+      <div class="title-sub">Real-time 3D simulation</div>
+    </header>
+
+    <div id="earth-hint"><i class="ti ti-hand-finger" aria-hidden="true"></i> Drag to orbit &middot; scroll to zoom</div>
+
+    <div id="earth-loading">Establishing orbital view&hellip;</div>
+
+    <div id="earth-controls">
+      <div class="ctl-row">
+        <div class="ec-row"><i class="ti ti-rotate-clockwise-2" aria-hidden="true"></i>Spin<input id="ec-speed" type="range" min="0" max="4" step="0.1" value="1" aria-label="Spin speed" /></div>
+        <div class="ec-row"><i class="ti ti-sun" aria-hidden="true"></i>Sun<input id="ec-sun" type="range" min="0" max="24" step="0.1" value="8" aria-label="Time of day" /><span id="ec-clock">08:00</span></div>
+        <div class="ec-row"><i class="ti ti-sparkles" aria-hidden="true"></i>Glow<input id="ec-glow" type="range" min="0.2" max="2" step="0.05" value="0.95" aria-label="Glow intensity" /></div>
+        <button id="ec-clouds" class="ec-pill" aria-pressed="true"><i class="ti ti-cloud" aria-hidden="true"></i> Clouds</button>
+        <button id="ec-lights" class="ec-pill" aria-pressed="true"><i class="ti ti-bulb" aria-hidden="true"></i> Lights</button>
+        <button id="ec-moon" class="ec-pill" aria-pressed="true"><i class="ti ti-moon" aria-hidden="true"></i> Moon</button>
+        <button id="ec-pins" class="ec-pill" aria-pressed="true"><i class="ti ti-map-pin" aria-hidden="true"></i> Cities</button>
+      </div>
+      <div id="ec-chips"></div>
+    </div>
+  </div>
+
+  <script type="module" src="main.js"></script>
+</body>
+</html>
